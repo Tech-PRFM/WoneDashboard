@@ -4,12 +4,14 @@ import { useMemo, useState } from "react";
 import type { OpsDashboardData, OpsQueueItem } from "../lib/ops-db";
 import type { DashboardIssue, RaceEditionGroup } from "../lib/quality";
 import { hasOpenDecision, verificationFailureCode } from "../lib/verification-state";
+import SourcesView from "./SourcesView";
 
-type View = "dashboard" | "results" | "races" | "upcoming" | "adapters" | "flags" | "users" | "logs";
+type View = "dashboard" | "results" | "sources" | "races" | "upcoming" | "adapters" | "flags" | "users" | "logs";
 
 const VIEWS: Array<{ id: View; label: string; mark: string }> = [
   { id: "dashboard", label: "Dashboard", mark: "DB" },
   { id: "results", label: "Results queue", mark: "RQ" },
+  { id: "sources", label: "Sources review", mark: "SR" },
   { id: "races", label: "Race catalog", mark: "RC" },
   { id: "upcoming", label: "Upcoming", mark: "UP" },
   { id: "adapters", label: "Adapters", mark: "AD" },
@@ -21,6 +23,7 @@ const VIEWS: Array<{ id: View; label: string; mark: string }> = [
 const VIEW_COPY: Record<View, { title: string; subtitle: string }> = {
   dashboard: { title: "Operations overview", subtitle: "What needs attention across the production database" },
   results: { title: "Results queue", subtitle: "Every imported race entry, its verification state, and the evidence available" },
+  sources: { title: "Sources awaiting review", subtitle: "Inspect proposed result pages before making them available to the verification pipeline" },
   races: { title: "Race catalog", subtitle: "Race to edition to category to adapter mapping, in one place" },
   upcoming: { title: "Upcoming radar", subtitle: "What is already in the DB and what adapters have discovered outside it" },
   adapters: { title: "Adapter coverage", subtitle: "Coverage, mappings, failures, and races depending on each timing provider" },
@@ -1282,6 +1285,7 @@ export default function OpsDashboard({ data }: { data: OpsDashboardData }) {
         <div className={`ops-content ${view === "results" ? "ops-results-content" : ""}`}>
           {view === "dashboard" && <DashboardView data={data} go={go} />}
           {view === "results" && <ResultsView data={data} query={query} />}
+          {view === "sources" && <SourcesView query={query} />}
           {view === "races" && <RacesView data={data} query={query} />}
           {view === "upcoming" && <UpcomingView data={data} query={query} />}
           {view === "adapters" && <AdaptersView data={data} query={query} />}

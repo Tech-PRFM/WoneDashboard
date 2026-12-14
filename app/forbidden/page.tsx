@@ -6,7 +6,10 @@ export default function ForbiddenPage() {
       <section>
         <p>WONE OPERATIONS</p>
         <h1>Administrator access required</h1>
-        <span>Your Clerk account is valid, but its production user does not have isAdmin enabled.</span>
+        <span>
+          This account can&apos;t use the operations dashboard. Admin access needs isAdmin on the production user
+          and a company Google account (@prfm.co) with no password or personal sign-in linked.
+        </span>
         <UserButton />
       </section>
     </main>
